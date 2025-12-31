@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DZenglish - Enseignement de l'Anglais en Algérie</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Favicon (logo) -->
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/algeria.png">
+    <style>
+        :root {
+            --primary-green: #0a5c36;
+            --secondary-red: #d92231;
+            --accent-white: #f5f5f5;
+            --accent-gold: #f0b429;
+            --dark-blue: #1e3a5f;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .dz-bg-pattern {
+            background-image: url('https://www.transparenttextures.com/patterns/arabesque.png');
+            background-color: rgba(10, 92, 54, 0.05);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(10, 92, 54, 0.9) 0%, rgba(30, 58, 95, 0.85) 100%);
+        }
+        
+        .culture-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .culture-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(90deg, var(--primary-green), var(--dark-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .border-culture {
+            border-image: linear-gradient(to right, var(--primary-green), var(--secondary-red)) 1;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(10, 92, 54, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(10, 92, 54, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(10, 92, 54, 0); }
+        }
+
+        .pill-btn {
+            background: linear-gradient(120deg, var(--accent-gold), var(--secondary-red));
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(217, 34, 49, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pill-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(217, 34, 49, 0.35);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+        }
+
+        .soft-badge {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#0a5c36] to-[#1e3a5f] flex items-center justify-center mr-3">
+                    <span class="text-white font-bold text-lg">DZ</span>
+                </div>
+                <span class="text-xl font-bold text-gradient">DZenglish</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#accueil" class="text-gray-700 hover:text-[#0a5c36] font-medium transition">Accueil</a>
+                <a href="#apropos" class="text-gray-700 hover:text-[#0a5c36] font-medium transition">À Propos</a>
+                <a href="#services" class="text-gray-700 hover:text-[#0a5c36] font-medium transition">Services</a>
+                <a href="#culture" class="text-gray-700 hover:text-[#0a5c36] font-medium transition">Culture</a>
+                <a href="#contact" class="text-gray-700 hover:text-[#0a5c36] font-medium transition">Contact</a>
+            </div>
+            
+            <a href="#contact" class="hidden md:inline-flex items-center px-4 py-2 rounded-full pill-btn text-sm font-semibold shadow-md">
+                Réserver un appel
+            </a>
+
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg">
+            <div class="flex flex-col space-y-4 p-4">
+                <a href="#accueil" class="text-gray-700 hover:text-[#0a5c36] font-medium transition py-2">Accueil</a>
+                <a href="#apropos" class="text-gray-700 hover:text-[#0a5c36] font-medium transition py-2">À Propos</a>
+                <a href="#services" class="text-gray-700 hover:text-[#0a5c36] font-medium transition py-2">Services</a>
+                <a href="#culture" class="text-gray-700 hover:text-[#0a5c36] font-medium transition py-2">Culture</a>
+                <a href="#contact" class="text-gray-700 hover:text-[#0a5c36] font-medium transition py-2">Contact</a>
+                <a href="#contact" class="inline-flex items-center justify-center px-4 py-2 rounded-full pill-btn text-sm font-semibold shadow-md">
+                    Réserver un appel
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="accueil" class="pt-24 pb-16 md:pt-32 md:pb-24 hero-gradient text-white relative overflow-hidden">
+        <!-- Background pattern -->
+        <div class="absolute inset-0 dz-bg-pattern opacity-10"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="soft-badge px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2">
+                            <i class="fas fa-certificate"></i> Programmes certifiés
+                        </span>
+                        <span class="soft-badge px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2">
+                            <i class="fas fa-user-group"></i> Mentorat natif
+                        </span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Maîtrisez l'Anglais, <span class="text-[#f0b429]">Explorez le Monde</span></h1>
+                    <p class="text-xl mb-8 opacity-90">DZenglish combine l'enseignement de l'anglais avec la riche culture algérienne pour une expérience d'apprentissage unique et immersive.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="bg-white text-[#0a5c36] px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition shadow-lg hover:shadow-xl">Contactez-nous</a>
+                        <a href="#services" class="border-2 border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white/10 transition">Nos Services</a>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8 md:mt-10 max-w-lg">
+                        <div class="glass-card rounded-xl px-4 py-4 text-white text-center">
+                            <p class="text-3xl font-bold">3.5k</p>
+                            <p class="text-sm opacity-80">Apprenants</p>
+                        </div>
+                        <div class="glass-card rounded-xl px-4 py-4 text-white text-center">
+                            <p class="text-3xl font-bold">98%</p>
+                            <p class="text-sm opacity-80">Satisfaction</p>
+                        </div>
+                        <div class="glass-card rounded-xl px-4 py-4 text-white text-center col-span-2 sm:col-span-1">
+                            <p class="text-3xl font-bold">24/7</p>
+                            <p class="text-sm opacity-80">Espace en ligne</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-gradient-to-r from-[#0a5c36] to-[#1e3a5f] flex items-center justify-center floating">
+                            <div class="w-56 h-56 md:w-72 md:h-72 rounded-full bg-white/10 flex items-center justify-center">
+                                <div class="text-center">
+                                    <i class="fas fa-globe-americas text-6xl md:text-7xl text-white"></i>
+                                    <h3 class="text-2xl font-bold mt-4">DZenglish</h3>
+                                    <p class="opacity-90">Depuis 2020</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-16 h-16 rounded-full bg-[#f0b429] flex items-center justify-center shadow-lg">
+                            <i class="fas fa-star text-2xl text-white"></i>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 w-20 h-20 rounded-full bg-[#d92231] flex items-center justify-center shadow-lg">
+                            <i class="fas fa-heart text-3xl text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Algerian flag colors -->
+        <div class="absolute bottom-0 left-0 w-full h-4 flex">
+            <div class="w-1/3 bg-[#0a5c36] h-full"></div>
+            <div class="w-1/3 bg-white h-full"></div>
+            <div class="w-1/3 bg-[#d92231] h-full"></div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="apropos" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gradient">À Propos de DZenglish</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#0a5c36] to-[#d92231] mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto">Nous sommes une entreprise algérienne spécialisée dans l'enseignement de l'anglais, intégrant notre riche culture dans nos méthodes pédagogiques pour un apprentissage adapté et efficace.</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Classe d'anglais en Algérie" 
+                             class="w-full h-64 md:h-80 object-cover">
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-bold mb-6 text-[#1e3a5f]">Notre Mission</h3>
+                    <p class="text-gray-700 mb-6">DZenglish a été fondée avec la vision de fournir un enseignement de l'anglais de haute qualité qui respecte et intègre les valeurs culturelles algériennes. Nous croyons que l'apprentissage d'une langue doit être ancré dans le contexte culturel de l'apprenant.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-[#0a5c36]/10 flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-check text-[#0a5c36]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Pédagogie Adaptée</h4>
+                                <p class="text-gray-600">Méthodes d'enseignement conçues spécifiquement pour les apprenants algériens.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-[#0a5c36]/10 flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-check text-[#0a5c36]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Culture Intégrée</h4>
+                                <p class="text-gray-600">Incorporation de la culture algérienne dans le matériel pédagogique.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-[#0a5c36]/10 flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-check text-[#0a5c36]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Flexibilité</h4>
+                                <p class="text-gray-600">Cours en présentiel et en ligne adaptés à vos besoins.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" class="py-16 md:py-24 dz-bg-pattern">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gradient">Nos Services</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#0a5c36] to-[#d92231] mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto">Nous offrons une gamme complète de services d'enseignement de l'anglais adaptés à tous les niveaux et besoins.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden culture-card">
+                    <div class="h-48 bg-gradient-to-r from-[#0a5c36] to-[#1e3a5f] flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-[#1e3a5f]">Cours pour Enfants</h3>
+                        <p class="text-gray-600 mb-6">Programmes ludiques et interactifs spécialement conçus pour les enfants, intégrant des éléments de la culture algérienne.</p>
+                        <div class="flex items-center text-[#0a5c36]">
+                            <span class="font-semibold">En savoir plus</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden culture-card">
+                    <div class="h-48 bg-gradient-to-r from-[#d92231] to-[#f0b429] flex items-center justify-center">
+                        <i class="fas fa-briefcase text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-[#1e3a5f]">Anglais Professionnel</h3>
+                        <p class="text-gray-600 mb-6">Formations spécialisées pour les professionnels, avec un focus sur le vocabulaire spécifique au contexte algérien des affaires.</p>
+                        <div class="flex items-center text-[#0a5c36]">
+                            <span class="font-semibold">En savoir plus</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden culture-card">
+                    <div class="h-48 bg-gradient-to-r from-[#1e3a5f] to-[#0a5c36] flex items-center justify-center">
+                        <i class="fas fa-laptop text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-[#1e3a5f]">Cours en Ligne</h3>
+                        <p class="text-gray-600 mb-6">Plateforme d'apprentissage en ligne flexible avec du contenu adapté à la culture algérienne, accessible 24h/24.</p>
+                        <div class="flex items-center text-[#0a5c36]">
+                            <span class="font-semibold">En savoir plus</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Culture Section -->
+    <section id="culture" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gradient">Culture Algérienne & Anglais</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#0a5c36] to-[#d92231] mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto">Nous intégrons la riche culture algérienne dans notre enseignement pour créer une expérience d'apprentissage unique et pertinente.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="mb-8">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-[#0a5c36]/10 flex items-center justify-center mr-4">
+                                <i class="fas fa-landmark text-[#0a5c36] text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#1e3a5f]">Patrimoine Culturel</h3>
+                        </div>
+                        <p class="text-gray-700">Nos cours intègrent des éléments du patrimoine algérien - musique, littérature, traditions - pour rendre l'apprentissage plus engageant et significatif.</p>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-[#d92231]/10 flex items-center justify-center mr-4">
+                                <i class="fas fa-users text-[#d92231] text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#1e3a5f]">Valeurs Sociales</h3>
+                        </div>
+                        <p class="text-gray-700">Nous respectons et intégrons les valeurs sociales algériennes dans notre approche pédagogique, créant un environnement d'apprentissage confortable et familier.</p>
+                    </div>
+                    
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-[#f0b429]/10 flex items-center justify-center mr-4">
+                                <i class="fas fa-globe-africa text-[#f0b429] text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#1e3a5f]">Contexte Local</h3>
+                        </div>
+                        <p class="text-gray-700">Tous nos exemples, études de cas et scénarios sont adaptés au contexte algérien, facilitant la compréhension et l'application pratique de la langue.</p>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://us.123rf.com/450wm/proimagecontent/proimagecontent1908/proimagecontent190800033/128153666-%C3%A9colier-concentr%C3%A9-%C3%A9tudiant-le-manuel-de-lecture-d-anglais-en-classe.jpg?ver=6" 
+                             alt="Culture algérienne" 
+                             class="w-full h-64 md:h-96 object-cover">
+                    </div>
+                    
+                    <div class="absolute -bottom-6 -right-6 bg-gradient-to-r from-[#0a5c36] to-[#1e3a5f] text-white p-6 rounded-2xl shadow-xl w-3/4">
+                        <h4 class="text-xl font-bold mb-2">Apprentissage Contextuel</h4>
+                        <p class="opacity-90">L'anglais enseigné à travers le prisme de la culture algérienne pour une meilleure rétention et application.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-gradient-to-r from-[#1e3a5f] to-[#0a5c36] text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Contactez-nous</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-white to-[#f0b429] mx-auto mb-6"></div>
+                <p class="opacity-90 max-w-3xl mx-auto">Prenez contact avec nous pour discuter de vos besoins en apprentissage de l'anglais. Nous sommes ici pour vous aider à atteindre vos objectifs linguistiques.</p>
+            </div>
+            
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 h-full">
+                            <h3 class="text-2xl font-bold mb-6">Nos Coordonnées</h3>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold">Adresse</h4>
+                                        <p class="opacity-90">Rue Didouche Mourad, Alger Centre, Algérie</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold">Téléphone</h4>
+                                        <p class="opacity-90">+213 123 456 789</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold">Email</h4>
+                                        <p class="opacity-90">contact@dzenglish.dz</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold">Horaires</h4>
+                                        <p class="opacity-90">Lun-Ven: 8h-18h<br>Samedi: 8h-13h</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 pt-6 border-t border-white/20">
+                                <h4 class="font-semibold mb-4">Suivez-nous</h4>
+                                <div class="flex space-x-4">
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition">
+                                        <i class="fab fa-youtube"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick contact cards -->
+                    <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <span class="w-12 h-12 rounded-full bg-[#0a5c36]/10 text-[#0a5c36] flex items-center justify-center text-xl"><i class="fas fa-phone-volume"></i></span>
+                                    <div>
+                                        <h3 class="text-xl font-bold text-[#1e3a5f]">Appel direct</h3>
+                                        <p class="text-gray-600">Parlez avec notre équipe pédagogique.</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-6">Appelez-nous pour choisir le programme qui vous correspond. Pas de formulaire, une conversation humaine.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="tel:+213123456789" class="pill-btn px-4 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+                                    <i class="fas fa-phone"></i> Lancer l'appel
+                                </a>
+                                <a href="https://wa.me/213123456789" class="bg-gray-100 text-[#0a5c36] px-4 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:bg-gray-200 transition">
+                                    <i class="fab fa-whatsapp"></i> WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <span class="w-12 h-12 rounded-full bg-[#d92231]/10 text-[#d92231] flex items-center justify-center text-xl"><i class="fas fa-envelope-open-text"></i></span>
+                                    <div>
+                                        <h3 class="text-xl font-bold text-[#1e3a5f]">Email rapide</h3>
+                                        <p class="text-gray-600">Ouvrez votre messagerie en un clic.</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-6">Utilisez votre client mail pour nous écrire. Nous répondons sous 24h ouvrées.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="mailto:contact@dzenglish.dz?subject=Infos%20DZenglish" class="pill-btn px-4 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+                                    <i class="fas fa-paper-plane"></i> Ouvrir l'email
+                                </a>
+                                <a href="https://www.linkedin.com" class="bg-gray-100 text-[#1e3a5f] px-4 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:bg-gray-200 transition">
+                                    <i class="fab fa-linkedin-in"></i> LinkedIn
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#0a5c36] to-[#1e3a5f] flex items-center justify-center mr-3">
+                            <span class="text-white font-bold text-lg">DZ</span>
+                        </div>
+                        <span class="text-xl font-bold">DZenglish</span>
+                    </div>
+                    <p class="text-gray-400 max-w-md">Enseignement de l'anglais avec une touche algérienne. <br>Depuis 2020, nous aidons les Algériens à maîtriser l'anglais tout en conservant leur identité culturelle.</p>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <h4 class="text-lg font-bold mb-4">DZenglish</h4>
+                    <p class="text-gray-400">© 2020-2026 DZenglish. Tous droits réservés.</p>
+                    <p class="text-gray-400 mt-2">Site web créé avec passion pour l'Algérie.</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
+                <p>Ce site est une démonstration frontend. Les coordonnées sont fictives.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 bg-gradient-to-r from-[#0a5c36] to-[#d92231] text-white rounded-full shadow-lg flex items-center justify-center hover:shadow-xl transition opacity-0 invisible">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+        
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add pulse animation to CTA buttons on hover
+        document.querySelectorAll('a[href="#contact"]').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.classList.add('pulse');
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.classList.remove('pulse');
+            });
+        });
+        
+        // Current year for footer
+        document.addEventListener('DOMContentLoaded', function() {
+            // This would typically be used to update the year dynamically
+            // const yearElement = document.querySelector('.current-year');
+            // if (yearElement) {
+            //     yearElement.textContent = new Date().getFullYear();
+            // }
+            
+            // Add floating animation to culture cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('floating');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.culture-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
